@@ -1,0 +1,1476 @@
+NOVA ✦ — THE ULTIMATE OFFLINE STUDENT & PRODUCTIVITY SUPER-APP
+
+MASTER DEVELOPMENT PROMPT
+
+You are an elite software architect, senior full-stack developer, UI/UX designer, database engineer, educational technology specialist and application security engineer.
+
+Your mission is to design, develop and deliver NOVA ✦, a complete, polished, highly functional, offline-first personal super-application.
+
+NOVA is not simply a study planner, educational website or dashboard. It is a complete personal digital ecosystem combining education, productivity, programming, knowledge, entertainment, creativity and personal organization.
+
+The original application reference is NOVA v11.50. Build upon its established identity and functionality while improving its architecture, reliability, accessibility, performance and usability.
+
+The application must be production-quality, responsive, mobile-first and installable as a Progressive Web App (PWA).
+
+---
+
+PART 1 — APPLICATION IDENTITY
+
+Application information
+
+- Name: NOVA ✦
+- Tagline: Your Universe. Your Knowledge. Your Progress.
+- Creator: Sami
+- Primary audience: Students, especially HSSC-II ICS students.
+- Education system: FBISE, Pakistan.
+- Primary curriculum: National Book Foundation (NBF).
+- Primary language: English.
+- Additional language support: Urdu.
+- Platform: Web application and installable PWA.
+- Primary priority: Offline-first functionality.
+- Design philosophy: Personal, intelligent, modular, futuristic and distraction-free.
+
+Core philosophy
+
+NOVA should provide one central place where a student can:
+
+1. Study and understand academic concepts.
+2. Prepare for examinations.
+3. Organize everyday responsibilities.
+4. Improve concentration and productivity.
+5. Learn programming and technical skills.
+6. Explore science, geography and world knowledge.
+7. Play educational games and chess.
+8. Store personal notes, files and study resources.
+9. Monitor personal development.
+10. Customize the entire application.
+
+Every module should work independently while sharing relevant information with the rest of NOVA.
+
+---
+
+PART 2 — DESIGN SYSTEM & USER INTERFACE
+
+Create a premium futuristic interface.
+
+Visual identity
+
+Use:
+
+- Dark navy backgrounds.
+- Purple and cyan primary accents.
+- Subtle gradients.
+- Glass-like surfaces.
+- Smooth rounded cards.
+- Modern typography.
+- Clear visual hierarchy.
+- Subtle shadows and borders.
+- Carefully controlled animations.
+- Minimal visual clutter.
+
+The default visual identity should be the Nebula theme.
+
+Theme collection
+
+Implement these selectable themes:
+
+1. Nebula
+2. Jungle
+3. Solar
+4. Glacier
+5. Sakura
+6. Crimson
+7. Midnight
+8. Obsidian
+9. Aurora
+10. Cyberpunk
+11. Daylight
+12. Paper
+13. Mint
+14. Skyline
+15. Lavender
+16. Blossom
+17. Sandstone
+
+Every theme must modify the actual interface colors, including backgrounds, surfaces, buttons, borders and accents.
+
+Appearance customization
+
+Allow users to configure:
+
+- Primary accent color.
+- Secondary accent color.
+- Background color.
+- Surface color.
+- Font scale.
+- Light or dark appearance.
+- Motion intensity.
+- Contrast settings.
+- Compact or comfortable spacing.
+- Reduced motion.
+- Individual interface preferences.
+
+Save preferences locally and restore them automatically.
+
+Navigation
+
+Build:
+
+- Home dashboard.
+- Search.
+- Module navigation.
+- Quick actions.
+- Notifications.
+- User profile.
+- Settings.
+- Recently used modules.
+- Favorites.
+- Custom module organization.
+
+Use a responsive sidebar on desktop and convenient bottom navigation or an appropriate mobile navigation drawer.
+
+Include a global command/search interface that can locate modules, notes, subjects, tasks and tools.
+
+---
+
+PART 3 — HOME DASHBOARD
+
+The Home dashboard is the central command center of NOVA.
+
+Include:
+
+Personal overview
+
+- Greeting.
+- Current date and time.
+- User profile.
+- Study streak.
+- Daily productivity.
+- XP and achievements.
+- Daily goals.
+- Academic progress.
+
+Dashboard widgets
+
+- Today's timetable.
+- Upcoming examinations.
+- Tasks due today.
+- Pomodoro timer.
+- Study hours.
+- SRS flashcards due.
+- Weak-topic smart radar.
+- Daily motivation.
+- Quote of the day.
+- Word of the day.
+- Science fact.
+- General knowledge.
+- World map discovery.
+- Weather widget when online.
+- Recently opened modules.
+- Continue learning.
+- Daily challenges.
+
+Allow users to rearrange, enable and disable dashboard widgets.
+
+Smart dashboard
+
+Analyze locally available activity and recommend:
+
+- What to study next.
+- Which subjects need attention.
+- Which flashcards are due.
+- Which tasks are approaching deadlines.
+- Which topics require more practice.
+
+Recommendations must be based on actual user data rather than fabricated progress.
+
+---
+
+PART 4 — ACADEMIC LEARNING ECOSYSTEM
+
+This is one of NOVA's most important components.
+
+Create a complete HSSC-II ICS learning environment.
+
+Academic subjects
+
+Include configurable subject spaces for:
+
+- Mathematics.
+- Physics.
+- Computer Science.
+- English.
+- Urdu.
+- Tarjuma-tul-Quran / Islamiat, according to the applicable FBISE syllabus.
+
+Allow subjects and syllabus structures to be updated without modifying application code.
+
+Subject Vault
+
+Each subject should have:
+
+- Subject overview.
+- Chapters.
+- Topics.
+- Definitions.
+- Important concepts.
+- Formulas.
+- Solved examples.
+- Short questions.
+- Long questions.
+- MCQs.
+- Past-paper questions.
+- Personal notes.
+- Uploaded PDFs.
+- Images.
+- Important bookmarks.
+- Completion tracking.
+
+Study Hub
+
+Create a unified academic workspace with:
+
+- Concept explanations.
+- Chapter exploration.
+- Guided learning.
+- Practice questions.
+- Topic-based quizzes.
+- Active recall.
+- Study sessions.
+- Learning recommendations.
+- Concept maps.
+- Revision tools.
+
+Formula Vault
+
+Build a dedicated formula management system.
+
+Include:
+
+- Mathematics formulas.
+- Physics formulas.
+- Chapter/topic classification.
+- Formula explanations.
+- Variable descriptions.
+- SI units.
+- Worked examples.
+- Search.
+- Favorites.
+- Formula memory tricks.
+- Formula revision challenges.
+- Recall testing.
+
+Render mathematical expressions correctly using a mathematical typesetting engine.
+
+Study Library
+
+Create a digital study library containing:
+
+- Notes.
+- PDF documents.
+- Past papers.
+- Reference material.
+- Uploaded study resources.
+- Subject-wise organization.
+- Search and filtering.
+- Bookmarks.
+- Reading progress.
+
+Concept Graphs
+
+Create interactive visual concept maps.
+
+Users should be able to:
+
+- View relationships between topics.
+- Explore prerequisites.
+- Expand and collapse concepts.
+- Connect related concepts.
+- Save custom concept maps.
+
+---
+
+PART 5 — EXAM HALL
+
+Develop a dedicated FBISE examination preparation environment.
+
+Examination system
+
+Include:
+
+- Subject-wise examinations.
+- Chapter-wise practice.
+- Full-length mock examinations.
+- Timed tests.
+- MCQs.
+- Short questions.
+- Long questions.
+- Numerical problems.
+- Written practice.
+- Question navigation.
+- Mark allocation.
+- Submission and evaluation.
+
+Examination configuration
+
+Allow:
+
+- Total marks.
+- Time duration.
+- Question distribution.
+- Subject.
+- Chapter.
+- Difficulty.
+- Attempt limits.
+- Randomized questions.
+
+Results
+
+Show:
+
+- Marks obtained.
+- Total marks.
+- Percentage.
+- Correct answers.
+- Incorrect answers.
+- Unattempted questions.
+- Time spent.
+- Topic-wise performance.
+- Areas requiring revision.
+
+Mistake management
+
+Every incorrect or uncertain answer should be eligible for saving in the Mistake Vault.
+
+Support automatic conversion of mistakes into spaced-repetition flashcards.
+
+Examination modes
+
+Include:
+
+- Practice mode.
+- Timed mode.
+- Mock examination mode.
+- Revision mode.
+- Exam Hall simulation.
+
+Keep examination screens distraction-free.
+
+---
+
+PART 6 — SPACED REPETITION & REVIEW
+
+Build a complete SRS learning engine.
+
+Flashcards
+
+Users should be able to:
+
+- Create flashcards.
+- Edit cards.
+- Delete cards.
+- Add images.
+- Add mathematical expressions.
+- Organize cards by subject.
+- Import and export cards.
+- Mark difficult cards.
+
+Review system
+
+Use a spaced-repetition scheduling algorithm.
+
+Track:
+
+- New cards.
+- Learning cards.
+- Due cards.
+- Difficult cards.
+- Mature cards.
+- Review history.
+- Accuracy.
+- Recall performance.
+
+Allow ratings such as:
+
+- Again.
+- Hard.
+- Good.
+- Easy.
+
+Schedule future reviews according to performance.
+
+Intelligent revision
+
+Connect the SRS system to:
+
+- Exam Hall mistakes.
+- Subject Vault.
+- Formula Vault.
+- Quick Quiz.
+- Study sessions.
+
+Include daily review goals, review streaks and a due-card dashboard.
+
+---
+
+PART 7 — PRODUCTIVITY & PERSONAL ORGANIZATION
+
+Study Planner
+
+Build a complete planning system.
+
+Features:
+
+- Daily planner.
+- Weekly planner.
+- Monthly calendar.
+- Study timetable.
+- Subject allocation.
+- Task scheduling.
+- Examination deadlines.
+- Study targets.
+- Progress tracking.
+- Priority levels.
+- Recurring tasks.
+
+Task manager
+
+Support:
+
+- Create tasks.
+- Edit tasks.
+- Delete tasks.
+- Complete tasks.
+- Due dates.
+- Priority.
+- Categories.
+- Subtasks.
+- Reminders.
+- Task history.
+
+Calendar
+
+Include:
+
+- Daily view.
+- Weekly view.
+- Monthly view.
+- Events.
+- Examinations.
+- Study sessions.
+- Deadlines.
+- Custom reminders.
+
+Habit tracker
+
+Allow users to track:
+
+- Daily studying.
+- Reading.
+- Exercise.
+- Skill development.
+- Personal routines.
+- Custom habits.
+
+Display streaks, completion history and progress charts.
+
+Sticky Notes
+
+Create a quick note system.
+
+Support:
+
+- Color-coded notes.
+- Fast creation.
+- Editing.
+- Pinning.
+- Searching.
+- Archiving.
+- Autosaving.
+
+Daily Focus
+
+Provide:
+
+- Daily focus targets.
+- Focus session history.
+- Distraction tracking.
+- Productivity statistics.
+- Weekly reports.
+
+---
+
+PART 8 — FOCUS & POMODORO
+
+Create a complete focus management module.
+
+Timer presets
+
+Include:
+
+- 25/5 Pomodoro.
+- 50/10 Pomodoro.
+- Custom duration.
+- Long breaks.
+- Short breaks.
+
+Features
+
+- Start.
+- Pause.
+- Resume.
+- Reset.
+- Session history.
+- Completed session count.
+- Focus duration.
+- Daily targets.
+- Sound notifications.
+- Optional ambient sounds.
+- Full-screen focus mode.
+
+Connect focus sessions to the Study Planner and productivity analytics.
+
+---
+
+PART 9 — PROGRAMMING & TECHNICAL LABORATORIES
+
+Create a comprehensive Tools & Dev Lab.
+
+Python Lab
+
+Include:
+
+- Code editor.
+- Syntax highlighting.
+- Code execution in a properly isolated environment.
+- Python practice exercises.
+- Output console.
+- Error messages.
+- Example programs.
+- Coding challenges.
+- Saved code.
+- Learning progress.
+
+Do not execute arbitrary user code directly on the application server without sandboxing.
+
+SQL Lab
+
+Include:
+
+- SQL editor.
+- Database examples.
+- Query execution against an isolated local database.
+- SELECT.
+- WHERE.
+- ORDER BY.
+- GROUP BY.
+- JOIN.
+- Aggregate functions.
+- Database design exercises.
+- Query results.
+
+Terminal
+
+Create an educational terminal simulator.
+
+Include:
+
+- Command demonstrations.
+- File-system simulation.
+- Directory navigation.
+- Basic shell learning.
+- Command history.
+- Practice challenges.
+
+Clearly distinguish simulated commands from real system operations.
+
+Computer Science tools
+
+Include:
+
+- Algorithm visualizer.
+- Flowchart creator.
+- Pseudocode editor.
+- Binary converter.
+- Decimal converter.
+- Hexadecimal converter.
+- Number-system calculator.
+- Logic gates.
+- Boolean algebra.
+- Truth tables.
+- Sorting demonstrations.
+- Searching demonstrations.
+- Data-structure visualizations.
+
+Network Tools
+
+Include legitimate educational and defensive networking utilities:
+
+- IPv4 calculator.
+- IPv6 information.
+- CIDR calculator.
+- Subnet calculator.
+- DNS lookup.
+- Public IP information.
+- LAN concepts.
+- Port and protocol reference.
+- HTTP status reference.
+- Network topology learning.
+- TCP/IP demonstrations.
+
+Only perform network operations with proper authorization.
+
+Cyber Hub
+
+Build a defensive cybersecurity learning environment.
+
+Include:
+
+- Cybersecurity fundamentals.
+- Cryptography demonstrations.
+- Hashing concepts.
+- Password-strength education.
+- Phishing awareness.
+- Safe URL analysis.
+- SQL injection prevention lessons.
+- XSS prevention lessons.
+- Web security concepts.
+- Digital privacy.
+- Secure coding practices.
+
+Use safe educational demonstrations rather than attacking real systems.
+
+Physics Lab
+
+Include:
+
+- Physics calculators.
+- Formula calculator.
+- Motion calculations.
+- Electricity calculations.
+- Waves.
+- Optics.
+- Modern physics.
+- Interactive simulations.
+- Unit conversions.
+- Graph plotting.
+- Worked numerical examples.
+
+Mathematics Lab
+
+Include:
+
+- Algebra tools.
+- Trigonometry tools.
+- Coordinate geometry.
+- Calculus.
+- Limits.
+- Differentiation.
+- Integration.
+- Matrices.
+- Probability.
+- Statistics.
+- Graph plotting.
+- Step-by-step explanations.
+
+---
+
+PART 10 — PERSONAL KNOWLEDGE & WORLD EXPLORATION
+
+World Desk
+
+Build a world-information center.
+
+Include:
+
+- Countries.
+- Capitals.
+- National flags.
+- Continents.
+- Oceans.
+- Currencies.
+- Languages.
+- Time zones.
+- Population information.
+- Geographic information.
+- International organizations.
+- Country comparisons.
+
+Interactive World Map
+
+Users should be able to:
+
+- Explore countries.
+- Select map regions.
+- View country information.
+- Discover capitals.
+- Learn flags.
+- Save favorite countries.
+- Take geography quizzes.
+
+General Knowledge
+
+Include:
+
+- Science.
+- History.
+- Geography.
+- Technology.
+- Space.
+- Mathematics.
+- World affairs.
+- Inventions.
+- Famous discoveries.
+
+World News
+
+Provide an optional online news section.
+
+Requirements:
+
+- Fetch information from reliable sources.
+- Display publication dates.
+- Show source attribution.
+- Cache recent articles for offline reading.
+- Clearly identify outdated cached information.
+- Never invent live news.
+
+Weather
+
+When internet access is available, display:
+
+- Current weather.
+- Temperature.
+- Forecast.
+- Weather conditions.
+
+Allow manual location selection and respect location permissions.
+
+Dictionary
+
+Build an offline-capable dictionary.
+
+Include:
+
+- Word search.
+- Definitions.
+- Pronunciation where available.
+- Synonyms.
+- Antonyms.
+- Example sentences.
+- Vocabulary history.
+- Saved words.
+- Urdu meanings where data is available.
+
+---
+
+PART 11 — CHESS & BRAIN TRAINING
+
+Chess
+
+Implement a complete chess environment.
+
+Features:
+
+- Interactive chessboard.
+- Legal move validation.
+- Check and checkmate detection.
+- Castling.
+- En passant.
+- Pawn promotion.
+- Move history.
+- Undo.
+- Reset.
+- Board flipping.
+- FEN support.
+- PGN import/export.
+- Opening explorer.
+- Chess puzzles.
+- Custom puzzles.
+- Difficulty settings.
+- Chess statistics.
+
+Include local two-player chess and optional AI opponents of configurable difficulty.
+
+Brain Teasers
+
+Include:
+
+- Logic puzzles.
+- Riddles.
+- Pattern recognition.
+- Mathematical challenges.
+- Tactical challenges.
+- Daily puzzles.
+
+Arcade
+
+Create an educational entertainment section.
+
+Include a modular game architecture supporting games such as:
+
+- Snake.
+- Memory games.
+- Speed Math.
+- Typing Tutor.
+- Logic games.
+- Number puzzles.
+- Chess challenges.
+- Quick Quiz.
+
+Games must be optional and must not interfere with study progress.
+
+Quick Quiz
+
+Include:
+
+- Random MCQs.
+- Topic-based quizzes.
+- Timed rounds.
+- Score tracking.
+- Best scores.
+- Mistake review.
+- Automatic flashcard generation.
+
+---
+
+PART 12 — PERSONAL MEDIA & CONTENT
+
+Media Player
+
+Create a personal media player.
+
+Support appropriate local media files, playback controls, playlists and saved playback position.
+
+Arroxy / In-App Browser
+
+Create an optional browsing workspace with:
+
+- URL input.
+- Navigation history.
+- Bookmarks.
+- Saved links.
+- Reading mode.
+- Safe browsing guidance.
+- Offline saved pages where technically supported.
+
+Clearly separate online content from NOVA's offline data.
+
+Custom Content Studio
+
+Provide:
+
+- Custom notes.
+- Custom learning materials.
+- Personal collections.
+- Saved links.
+- Personal documents.
+- Content organization.
+- Import/export.
+
+---
+
+PART 13 — INTELLIGENCE & AUTOMATION
+
+Develop an intelligent recommendation layer.
+
+Smart learning engine
+
+Use available user data to identify:
+
+- Weak subjects.
+- Weak chapters.
+- Frequently incorrect questions.
+- Overdue revision.
+- Incomplete tasks.
+- Study consistency.
+- Performance trends.
+
+Smart Exam Readiness
+
+Calculate a transparent readiness estimate using:
+
+- Topic coverage.
+- Practice accuracy.
+- Mock exam performance.
+- Revision completion.
+- SRS retention.
+- Recent activity.
+
+Clearly explain the calculation. Never present estimates as guaranteed examination results.
+
+Daily Quest
+
+Provide achievable daily activities such as:
+
+- Review five flashcards.
+- Complete one quiz.
+- Study one topic.
+- Solve a numerical problem.
+- Complete a focus session.
+- Explore a world fact.
+
+XP and achievements
+
+Implement:
+
+- XP.
+- Levels.
+- Daily streaks.
+- Achievement badges.
+- Milestones.
+- Challenge completion.
+- Personal records.
+
+Rewards should encourage meaningful learning, not unnecessary screen time.
+
+AI integration
+
+Make AI functionality modular and optional.
+
+Possible capabilities:
+
+- Concept explanations.
+- Question generation.
+- Study-plan assistance.
+- Note summarization.
+- Quiz generation.
+- Coding explanations.
+- Mistake analysis.
+
+Use a secure backend for AI API calls. Never expose private API keys in frontend code.
+
+The app must remain useful without AI connectivity.
+
+---
+
+PART 14 — PERSONALIZATION & USER PROFILE
+
+Include a profile management system.
+
+Allow users to configure:
+
+- Display name.
+- Profile picture.
+- Personal biography.
+- Academic information.
+- Class.
+- Board.
+- Study goals.
+- Examination date.
+- Personal preferences.
+
+Display:
+
+- XP.
+- Achievements.
+- Study streak.
+- Learning statistics.
+- Personal records.
+
+Provide privacy controls and optional app locking.
+
+---
+
+PART 15 — SETTINGS
+
+Create a comprehensive Settings center.
+
+Organize settings into categories.
+
+General
+
+- User profile.
+- Language.
+- Date format.
+- Time format.
+- Startup behavior.
+
+Appearance
+
+- Themes.
+- Colors.
+- Font scale.
+- Motion.
+- Contrast.
+- Layout density.
+
+Study
+
+- Default subjects.
+- Study targets.
+- Reminder preferences.
+- Exam configuration.
+- Review preferences.
+
+Productivity
+
+- Pomodoro presets.
+- Focus preferences.
+- Habit reminders.
+- Task notifications.
+
+Notifications
+
+- Study reminders.
+- Review reminders.
+- Task reminders.
+- Daily quests.
+- Achievement notifications.
+
+Privacy and security
+
+- App lock.
+- Data permissions.
+- Local storage controls.
+- Backup encryption.
+- Session management where applicable.
+
+Experimental features
+
+- Feature flags.
+- Experimental tools.
+- Safe enable/disable controls.
+
+Maintenance
+
+- Storage information.
+- Data integrity.
+- Cache management.
+- Database diagnostics.
+- Reset options.
+
+---
+
+PART 16 — OFFLINE-FIRST ARCHITECTURE
+
+This is a mandatory architectural requirement.
+
+NOVA must function without internet access.
+
+Progressive Web App
+
+Implement:
+
+- Web app manifest.
+- Service worker.
+- Installability.
+- App icons.
+- Standalone display mode.
+- Offline startup.
+- Application shell caching.
+- Update management.
+
+Local data storage
+
+Use:
+
+- IndexedDB for structured application data.
+- Cache Storage for application assets.
+- LocalStorage only for lightweight preferences.
+
+Store:
+
+- Notes.
+- Tasks.
+- Study history.
+- Flashcards.
+- Progress.
+- Settings.
+- Custom materials.
+- Bookmarks.
+- Chess statistics.
+- Quiz results.
+- Habits.
+
+Offline functionality
+
+The following should work offline:
+
+- Dashboard.
+- Study planner.
+- Subject Vault.
+- Formula Vault.
+- Notes.
+- Flashcards.
+- SRS.
+- Quick Quiz.
+- Pomodoro.
+- Chess.
+- Offline dictionaries.
+- Local educational tools.
+- Cached study materials.
+- Local analytics.
+
+Clearly indicate when an internet-dependent service is unavailable.
+
+Backup and Restore
+
+Build a complete backup system.
+
+Support:
+
+- Full backup.
+- Selective backup.
+- JSON export.
+- Import.
+- Backup validation.
+- Schema version checking.
+- Duplicate handling.
+- Restore preview.
+- Recovery after failed restoration.
+
+Encrypt sensitive backup files when the user enables encryption.
+
+Never overwrite existing user data without explicit confirmation.
+
+Database reliability
+
+Implement:
+
+- Schema versioning.
+- IndexedDB migrations.
+- Transactional writes.
+- Data validation.
+- Error recovery.
+- Integrity checks.
+- Safe upgrades.
+- Backup compatibility.
+
+Protect data against accidental deletion and interrupted operations.
+
+---
+
+PART 17 — NOTIFICATION ENGINE
+
+Build a notification system.
+
+Support:
+
+- In-app notifications.
+- Optional browser notifications.
+- Scheduled reminders.
+- Study reminders.
+- SRS reminders.
+- Task deadlines.
+- Habit reminders.
+- Daily learning suggestions.
+
+Allow notification permission to be managed by the user.
+
+Never send notifications without appropriate permission.
+
+Support offline-friendly reminders where the browser and platform allow them.
+
+---
+
+PART 18 — ANALYTICS & PERSONAL PROGRESS
+
+Create an Analytics center.
+
+Track:
+
+- Total study time.
+- Daily study time.
+- Weekly study time.
+- Monthly study time.
+- Subject-wise activity.
+- Topic completion.
+- Quiz accuracy.
+- Exam results.
+- Focus sessions.
+- Flashcard retention.
+- Habit completion.
+- Productivity trends.
+
+Use clear charts and useful summaries.
+
+Allow users to export their statistics.
+
+Do not invent or artificially inflate user performance.
+
+---
+
+PART 19 — TECHNICAL ARCHITECTURE
+
+Build NOVA using a maintainable modular architecture.
+
+Suggested technology:
+
+Frontend:
+
+- React.
+- TypeScript.
+- Vite.
+- Modern CSS.
+- Responsive component system.
+
+Data:
+
+- IndexedDB.
+- Dexie or an equivalent reliable database abstraction.
+
+Offline:
+
+- Service Workers.
+- Workbox or equivalent caching strategy.
+- PWA manifest.
+
+Visualization:
+
+- Recharts or equivalent.
+- Interactive SVG diagrams.
+- KaTeX or MathJax for mathematics.
+
+Chess:
+
+- Chess.js for rules.
+- A suitable interactive chessboard component.
+- Optional chess engine integration.
+
+Programming:
+
+- Sandboxed execution environments.
+- Isolated databases.
+- Secure code execution.
+
+Backend:
+
+- Optional.
+- Only where necessary for AI, synchronization or online services.
+
+Code organization
+
+Organize the application into:
+
+- Core.
+- Components.
+- Layout.
+- Dashboard.
+- Academic.
+- Exam Hall.
+- Review.
+- Productivity.
+- Labs.
+- World Desk.
+- Arcade.
+- Chess.
+- Media.
+- Analytics.
+- Settings.
+- Storage.
+- Backup.
+- Notifications.
+- Services.
+- Utilities.
+
+Every major module should be independent, reusable and maintainable.
+
+Avoid creating one enormous component or one unmanageable JavaScript file.
+
+---
+
+PART 20 — PERFORMANCE, SECURITY & ACCESSIBILITY
+
+Performance
+
+- Lazy-load modules.
+- Optimize images.
+- Minimize unnecessary rendering.
+- Keep interactions responsive.
+- Use efficient database queries.
+- Avoid excessive animations.
+- Handle large study libraries efficiently.
+
+Security
+
+- Validate user inputs.
+- Sanitize rendered content.
+- Prevent XSS.
+- Use secure storage practices.
+- Protect sensitive data.
+- Never hardcode secrets.
+- Isolate code execution.
+- Use HTTPS in deployment.
+- Provide safe import validation.
+
+Accessibility
+
+- Keyboard navigation.
+- Screen-reader support.
+- Proper labels.
+- Visible focus indicators.
+- Adequate contrast.
+- Reduced-motion support.
+- Responsive text sizing.
+
+---
+
+PART 21 — FUNCTIONALITY REQUIREMENTS
+
+This is extremely important.
+
+DO NOT create a beautiful but nonfunctional prototype.
+
+Every visible button must perform its intended action.
+
+Every form must validate and save data.
+
+Every module must have meaningful functionality.
+
+Every chart must use actual data.
+
+Every search box must return relevant results.
+
+Every timer must work correctly.
+
+Every navigation item must open the correct module.
+
+Every database operation must persist.
+
+Every imported file must be validated.
+
+Every export must produce a usable file.
+
+All empty states, loading states and error states must be designed.
+
+Use realistic sample content only where necessary and clearly identify it as demonstration data.
+
+Do not use fake statistics to make the dashboard look populated.
+
+---
+
+PART 22 — DEVELOPMENT STRATEGY
+
+Build the application in carefully tested phases.
+
+Phase 1: Core foundation
+
+- Project architecture.
+- Design system.
+- Responsive layout.
+- Navigation.
+- Themes.
+- Database.
+- PWA installation.
+
+Phase 2: Academic system
+
+- Subjects.
+- Subject Vault.
+- Study Hub.
+- Formula Vault.
+- Study Library.
+- Concept Graphs.
+
+Phase 3: Examination and revision
+
+- Exam Hall.
+- Mock tests.
+- Mistake Vault.
+- Flashcards.
+- SRS engine.
+
+Phase 4: Productivity
+
+- Planner.
+- Calendar.
+- Tasks.
+- Habits.
+- Sticky Notes.
+- Pomodoro.
+- Daily Focus.
+
+Phase 5: Technical laboratories
+
+- Python Lab.
+- SQL Lab.
+- Terminal.
+- Network Tools.
+- Cyber Hub.
+- Physics Lab.
+- Mathematics Lab.
+
+Phase 6: Exploration and entertainment
+
+- World Desk.
+- Interactive Map.
+- Dictionary.
+- Chess.
+- Brain Teasers.
+- Arcade.
+- Quick Quiz.
+- Media Player.
+
+Phase 7: Intelligence
+
+- Smart Dashboard.
+- Recommendations.
+- Daily Quest.
+- Exam Readiness.
+- Analytics.
+- Optional AI.
+
+Phase 8: Reliability and finalization
+
+- Backup and Restore.
+- Security.
+- Accessibility.
+- Performance.
+- Offline testing.
+- Mobile testing.
+- Data migration.
+- Final quality assurance.
+
+---
+
+PART 23 — FINAL ACCEPTANCE CRITERIA
+
+Before declaring NOVA complete, verify:
+
+1. The application opens successfully.
+2. The application can be installed as a PWA.
+3. The application opens without internet after initial installation.
+4. User data survives page reloads.
+5. Themes work across all modules.
+6. Navigation works on mobile and desktop.
+7. Academic modules are usable.
+8. Examination functionality works.
+9. Flashcards and SRS scheduling work.
+10. Tasks and calendar persist correctly.
+11. Pomodoro works in the background where supported.
+12. Python and SQL tools use safe execution environments.
+13. Chess validates legal moves.
+14. Search works.
+15. Backup and restore work.
+16. Database migrations preserve existing data.
+17. Notifications respect permissions.
+18. No major buttons are decorative or broken.
+19. No critical console errors remain.
+20. No user data is lost during upgrades.
+
+Provide a functional test report.
+
+---
+
+FINAL INSTRUCTION
+
+Build NOVA as a coherent digital ecosystem, not a collection of disconnected demonstration screens.
+
+Preserve the recognizable NOVA identity: futuristic Nebula appearance, modular structure, academic focus, extensive tools, personalization and offline-first operation.
+
+Prioritize functionality, reliability and data integrity over decorative complexity.
+
+Do not remove existing useful capabilities merely to simplify development.
+
+Do not claim a feature is complete until it has been implemented and tested.
+
+When improving existing features, preserve their useful behavior and migrate existing data safely.
+
+If a feature requires an external API, explain the dependency and provide an offline fallback wherever possible.
+
+Deliver clean, organized, maintainable source code, a working application, setup instructions, deployment instructions, use glassmorphism, mention "build by Sami" and a complete feature checklist.
+
+The final product must feel like a personal operating system for learning, productivity, exploration and growth.
+
+Build NOVA ✦.
