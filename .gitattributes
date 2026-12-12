@@ -1,0 +1,12 @@
+# Normalize text line endings cleanly
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.cs text eol=crlf
+
+# Binary / archive formats
+*.zip binary
+*.exe binary
+*.png binary
+*.jpg binary

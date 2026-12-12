@@ -1,0 +1,23 @@
+name: Bug or Script Issue
+description: Report an issue with Copter.io userscripts, SpaceKey, or mini utilities
+title: "[Issue]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: project
+    attributes:
+      label: Utility / File
+      options:
+        - Copter.io-Automation-Suite-Sami.user.js
+        - dist/copter-automation-suite-pc_v1.js
+        - dist/copter-automation-suite-mobile_v1.js
+        - SpaceKey.cs
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details & Steps to Reproduce
+    validations:
+      required: true
