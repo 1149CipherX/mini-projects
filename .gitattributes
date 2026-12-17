@@ -8,5 +8,6 @@
 # Binary / archive formats
 *.zip binary
 *.exe binary
+*.apk binary
 *.png binary
 *.jpg binary

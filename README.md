@@ -15,6 +15,7 @@ Collection of small utilities, browser automation userscripts, system-tray tools
 | [`dist/copter-automation-suite-pc_v1.js`](dist/copter-automation-suite-pc_v1.js) | Userscript (PC) | Copter.io Automation Suite v1.5 (PC / Desktop keyboard & mouse build). |
 | [`dist/copter-automation-suite-mobile_v1.js`](dist/copter-automation-suite-mobile_v1.js) | Userscript (Mobile) | Copter.io Automation Suite v1.5 (Mobile / Firefox Android Tampermonkey build). |
 | [`SpaceKey.cs`](SpaceKey.cs) · [`SpaceKey-README.md`](SpaceKey-README.md) | Windows Tool (C#) | Lightweight zero-dependency C# Windows system-tray app using `WH_KEYBOARD_LL` + `SendInput` to remap a configurable shortcut (default: `Right Alt`) to `Space`. |
+| [`MessageVault .apk`](MessageVault%20.apk) · [`MessageVault-README.md`](MessageVault-README.md) | Android App (APK) | **MessageVault v1.5.0** (`com.messagevault.app`, versionCode `6`) — encrypted offline Android notification archiver with Downloads category, deduplication, PBKDF2/biometric lock & CSV export. |
 | [`nova_prompt.txt`](nova_prompt.txt) | Prompt Spec | Master development prompt and architecture specification for **NOVA ✦**. |
 | [`1.zip`](1.zip) | Prototype Archive | Alternate NOVA Next.js student super-app prototype with multi-route App Router views and Class 12 Wisdom Vault (`wisdom.ts`). |
 | [`2.zip`](2.zip) | Prototype Archive | Full NOVA Next.js build featuring `Class12DailyModule`, 17 frosted-glass themes (`NOVA_THEMES`), modular API entity routes, and offline IndexedDB sync. |
@@ -23,3 +24,4 @@ Collection of small utilities, browser automation userscripts, system-tray tools
 
 - **Userscripts (`.user.js` / `dist/`):** Install **Tampermonkey** (Desktop Chrome/Edge/Firefox or Firefox Android), create a new userscript, paste or import the target `.js` file, and enable it.
 - **SpaceKey (`SpaceKey.cs`):** Read [SpaceKey-README.md](SpaceKey-README.md) for architecture, single-instance guard, and compiling `SpaceKey.exe` using Windows `.NET Framework 4` `csc.exe`.
+- **MessageVault (`MessageVault .apk`):** Sideload on Android 6.0+ (`API 23+`) and grant Notification Access in Android Settings; see [MessageVault-README.md](MessageVault-README.md) for features and privacy details.
