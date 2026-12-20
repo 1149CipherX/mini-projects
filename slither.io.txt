@@ -1,0 +1,234 @@
+// ==UserScript==
+// @name         Slither.io Zoom Slider (Page-Scope Hook)
+// @namespace    local.slither.zoom
+// @version      1.0.0
+// @match        *://slither.io/*
+// @run-at       document-start
+// @grant        none
+// ==/UserScript==
+
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'tm_slither_zoom_cfg_v1';
+  const DEFAULT_CFG = {
+    mode: 'auto',      // 'auto' (server/length curve) | 'manual' | 'max'
+    zoom: 0.64285,     // used in 'manual' mode
+    maxZoom: 0.18,     // floor for 'max' mode and slider minimum
+    minZoom: 1.40      // ceiling for slider maximum
+  };
+
+  function loadCfg() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      return {
+        mode: ['auto', 'manual', 'max'].includes(raw.mode) ? raw.mode : DEFAULT_CFG.mode,
+        zoom: typeof raw.zoom === 'number' ? raw.zoom : DEFAULT_CFG.zoom,
+        maxZoom: typeof raw.maxZoom === 'number' ? raw.maxZoom : DEFAULT_CFG.maxZoom,
+        minZoom: typeof raw.minZoom === 'number' ? raw.minZoom : DEFAULT_CFG.minZoom
+      };
+    } catch (_) {
+      return { ...DEFAULT_CFG };
+    }
+  }
+
+  function saveCfg(cfg) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch (_) {}
+  }
+
+  // Inject into page context so classic globals (gsc, redraw, slither, bgees) are reachable.
+  function injectHook(initialCfg) {
+    const code = `(() => {
+      if (window.__slitherZoomHooked) return;
+      window.__slitherZoomHooked = true;
+
+      const cfg = Object.assign({}, ${JSON.stringify(initialCfg)});
+      let lastComputedDgsc = null;
+      let patchedRedraw = false;
+
+      function computeNaturalDgsc() {
+        if (typeof slither === 'undefined' || !slither) return null;
+        return 0.64285 + 0.514285714 / Math.max(1, (slither.sct + 16) / 36);
+      }
+
+      function applyZoomToGlobals(targetGsc) {
+        if (typeof gsc === 'undefined') return;
+        gsc = targetGsc;
+        if (typeof bgees !== 'undefined' && Array.isArray(bgees)) {
+          for (let i = bgees.length - 1; i >= 0; i--) {
+            if (bgees[i]) bgees[i].sc = gsc * bgees[i].sp;
+          }
+        }
+      }
+
+      function patchRedrawOnce() {
+        if (patchedRedraw || typeof redraw !== 'function') return;
+        const src = redraw.toString();
+        // Match the exact dgsc assignment inside game1107249518.js redraw()
+        const target = 'var dgsc=.64285+.514285714/Math.max(1,(slither.sct+16)/36);';
+        if (!src.includes(target)) return;
+
+        const replacement =
+          'var dgsc=window.__slitherZoomResolveDgsc(' +
+          '.64285+.514285714/Math.max(1,(slither.sct+16)/36)' +
+          ');';
+        const nextSrc = src.replace(target, replacement);
+        if (nextSrc === src) return;
+
+        redraw = (new Function('return (' + nextSrc + ')'))();
+        patchedRedraw = true;
+      }
+
+      window.__slitherZoomResolveDgsc = function (naturalDgsc) {
+        lastComputedDgsc = naturalDgsc;
+        if (typeof choosing_skin !== 'undefined' && choosing_skin) return naturalDgsc;
+        if (cfg.mode === 'max') return cfg.maxZoom;
+        if (cfg.mode === 'manual') return cfg.zoom;
+        return naturalDgsc;
+      };
+
+      window.__slitherZoomAPI = {
+        setConfig(next) {
+          Object.assign(cfg, next);
+          if (cfg.mode === 'manual') applyZoomToGlobals(cfg.zoom);
+          if (cfg.mode === 'max') applyZoomToGlobals(cfg.maxZoom);
+        },
+        getState() {
+          return {
+            cfg: Object.assign({}, cfg),
+            gsc: typeof gsc === 'number' ? gsc : null,
+            naturalDgsc: lastComputedDgsc !== null ? lastComputedDgsc : computeNaturalDgsc(),
+            patched: patchedRedraw,
+            sectorSize: typeof sector_size === 'number' ? sector_size : null,
+            grd: typeof grd === 'number' ? grd : null
+          };
+        }
+      };
+
+      const timer = setInterval(() => {
+        patchRedrawOnce();
+        if (patchedRedraw && typeof gsc === 'number') {
+          if (cfg.mode === 'manual') applyZoomToGlobals(cfg.zoom);
+          if (cfg.mode === 'max') applyZoomToGlobals(cfg.maxZoom);
+        }
+      }, 250);
+      setTimeout(() => clearInterval(timer), 60000);
+    })();`;
+
+    const s = document.createElement('script');
+    s.textContent = code;
+    (document.head || document.documentElement).appendChild(s);
+    s.remove();
+  }
+
+  function buildUI(cfg) {
+    const root = document.createElement('div');
+    root.id = 'tm-zoom-hud';
+    root.style.cssText = [
+      'position:fixed', 'left:12px', 'bottom:54px', 'z-index:2147483647',
+      'background:rgba(16,20,28,0.86)', 'color:#e6ecff', 'border:1px solid rgba(150,180,255,0.35)',
+      'border-radius:10px', 'padding:8px 10px', 'font:12px/1.35 Arial,sans-serif',
+      'width:220px', 'box-shadow:0 6px 20px rgba(0,0,0,0.5)', 'user-select:none'
+    ].join(';');
+
+    root.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <strong>Zoom</strong>
+        <span id="tm-z-readout" style="font-variant-numeric:tabular-nums;color:#9be7ff;">--</span>
+      </div>
+      <input id="tm-z-slider" type="range" min="0.18" max="1.40" step="0.01" style="width:100%;cursor:pointer;">
+      <div style="display:flex;gap:4px;margin-top:6px;">
+        <button data-mode="auto"   class="tm-z-btn" style="flex:1;padding:3px 4px;cursor:pointer;">Curve</button>
+        <button data-mode="manual" class="tm-z-btn" style="flex:1;padding:3px 4px;cursor:pointer;">Slider</button>
+        <button data-mode="max"    class="tm-z-btn" style="flex:1;padding:3px 4px;cursor:pointer;">Max Out</button>
+      </div>
+      <div id="tm-z-meta" style="margin-top:5px;font-size:10px;opacity:0.75;">waiting for game...</div>
+    `;
+
+    // Prevent game canvas mouse/key listeners from eating slider drags
+    ['pointerdown', 'mousedown', 'mousemove', 'wheel', 'keydown'].forEach((ev) => {
+      root.addEventListener(ev, (e) => e.stopPropagation(), true);
+    });
+
+    document.documentElement.appendChild(root);
+
+    const slider = root.querySelector('#tm-z-slider');
+    const readout = root.querySelector('#tm-z-readout');
+    const meta = root.querySelector('#tm-z-meta');
+    const buttons = Array.from(root.querySelectorAll('.tm-z-btn'));
+
+    slider.min = String(cfg.maxZoom);
+    slider.max = String(cfg.minZoom);
+    slider.value = String(cfg.zoom);
+
+    function syncButtons() {
+      buttons.forEach((btn) => {
+        const active = btn.dataset.mode === cfg.mode;
+        btn.style.background = active ? '#3b6ef6' : '#242c3d';
+        btn.style.color = '#fff';
+        btn.style.border = active ? '1px solid #8ab4ff' : '1px solid #3c4760';
+        btn.style.borderRadius = '5px';
+      });
+    }
+
+    function pushConfig() {
+      saveCfg(cfg);
+      syncButtons();
+      window.postMessage({ __tmZoomSet: cfg }, '*');
+    }
+
+    slider.addEventListener('input', () => {
+      cfg.zoom = parseFloat(slider.value);
+      cfg.mode = 'manual';
+      pushConfig();
+    });
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cfg.mode = btn.dataset.mode;
+        if (cfg.mode === 'max') cfg.zoom = cfg.maxZoom;
+        slider.value = String(cfg.zoom);
+        pushConfig();
+      });
+    });
+
+    syncButtons();
+
+    // Bridge HUD -> page API via postMessage (avoids Xray wrapper friction)
+    const bridge = document.createElement('script');
+    bridge.textContent = `
+      window.addEventListener('message', (e) => {
+        if (e.source !== window || !e.data || !e.data.__tmZoomSet) return;
+        if (window.__slitherZoomAPI) window.__slitherZoomAPI.setConfig(e.data.__tmZoomSet);
+      });
+      setInterval(() => {
+        if (!window.__slitherZoomAPI) return;
+        window.postMessage({ __tmZoomState: window.__slitherZoomAPI.getState() }, '*');
+      }, 200);
+    `;
+    (document.head || document.documentElement).appendChild(bridge);
+    bridge.remove();
+
+    window.addEventListener('message', (e) => {
+      if (e.source !== window || !e.data || !e.data.__tmZoomState) return;
+      const st = e.data.__tmZoomState;
+      const cur = typeof st.gsc === 'number' ? st.gsc.toFixed(3) : '--';
+      const nat = typeof st.naturalDgsc === 'number' ? st.naturalDgsc.toFixed(3) : '--';
+      readout.textContent = `${cur} (${cfg.mode})`;
+      if (cfg.mode !== 'manual' && typeof st.gsc === 'number') {
+        slider.value = String(Math.max(cfg.maxZoom, Math.min(cfg.minZoom, st.gsc)));
+      }
+      meta.textContent = st.patched
+        ? `hooked · base curve ${nat} · sec ${st.sectorSize ?? '?'}`
+        : 'waiting for redraw()...';
+    });
+  }
+
+  const cfg = loadCfg();
+  injectHook(cfg);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => buildUI(cfg), { once: true });
+  } else {
+    buildUI(cfg);
+  }
+})();
